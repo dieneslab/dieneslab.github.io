@@ -9,7 +9,7 @@
   </url>
   <url>
     <loc>https://dienes.com.br/publicacoes</loc>
-    <lastmod>2025-11-24</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -33,6 +33,12 @@
   </url>
   
   <!-- Publicações -->
+  <url>
+    <loc>https://dienes.com.br/publicacoes/agentes-automacao-pipeline</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <url>
     <loc>https://dienes.com.br/publicacoes/higiene-suite-testes</loc>
     <lastmod>2026-09-02</lastmod>
