@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu agente automatiza tudo. Sua pipeline paga a conta — Dienes Stein</title>
+    <meta name="description" content="Agentes de IA baratearam a criação de testes, mas não a manutenção. Veja como usá-los sem transformar uma pipeline de 10 minutos em uma de 1 hora.">
+    <link rel="canonical" href="https://dienes.com.br/publicacoes/agentes-automacao-pipeline" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <script src="../js/analytics.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">Dienes Stein</div>
+                <ul class="nav-menu">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/sobre" class="nav-link">Sobre mim</a></li>
+                    <li><a href="/projetos" class="nav-link">Projetos</a></li>
+                    <li><a href="/publicacoes" class="nav-link active">Publicações</a></li>
+                    <li><a href="/contato" class="nav-link">Contato</a></li>
+                </ul>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="card">
+            <header class="article-header">
+                <h1>Seu agente automatiza tudo. Sua pipeline paga a conta.</h1>
+                <p class="article-meta">📅 24 de Dezembro de 2026 | ⏱️ 9 min de leitura | 🏷️ Automação, Agentes de IA, Pipeline, CI/CD, Testes Instáveis</p>
+            </header>
+
+            <div class="article-content">
+                <p>Desde que comecei em QA, aprendo e repito a mesma lição: <strong>não devemos automatizar tudo</strong>. E o que automatizamos precisa rodar rápido, porque teste que demora vira teste que ninguém espera.</p>
+
+                <p>Aí chegaram os agentes de IA. Você descreve a funcionalidade, o agente explora a tela, escreve os testes, executa e abre o merge request. Funciona, e eu gosto disso. Mas imagine esse fluxo ligado no automático, a cada história entregue, sem ninguém perguntar se aquele teste deveria existir.</p>
+
+                <p>Em alguns meses, a pipeline que rodava em <strong>10 minutos</strong> passa a levar <strong>1 hora</strong>. Ninguém decidiu isso. Foi acontecendo, um teste verde de cada vez.</p>
+
+                <figure>
+                    <img src="../images/agentes-automacao-pipeline.png" alt="Ilustração de um robô de IA colocando testes em uma esteira que alimenta uma pipeline sobrecarregada. Ao fundo, um gráfico mostra o tempo da pipeline subindo de 10 minutos para 1 hora. A máquina imprime uma conta com execução, diagnóstico e manutenção.">
+                    <figcaption>O agente entrega os testes em minutos. A pipeline paga por eles a cada execução.</figcaption>
+                </figure>
+
+                <h2 id="filtro-derrubado">O filtro que o agente derrubou</h2>
+                <p>Escrever um teste automatizado sempre custou caro, e esse custo nos protegia. Ninguém gastava dois dias em um teste de ponta a ponta para validar a cor de um botão. A falta de tempo nos obrigava a perguntar: <strong>vale a pena?</strong></p>
+
+                <p>Com um agente, o mesmo teste sai em minutos. A pergunta some junto com o esforço.</p>
+
+                <p>Só que escrever era apenas a primeira parcela. As outras continuam chegando:</p>
+
+                <ul>
+                    <li><strong>Execução:</strong> o teste roda a cada merge request, todos os dias.</li>
+                    <li><strong>Diagnóstico:</strong> quando falha, alguém precisa descobrir se é bug, ambiente ou o próprio teste.</li>
+                    <li><strong>Manutenção:</strong> a regra muda, a tela muda, e o teste precisa acompanhar.</li>
+                </ul>
+
+                <blockquote>
+                    <p>O agente barateou criar testes. Mantê-los na pipeline continua custando.</p>
+                </blockquote>
+
+                <h2 id="conta-tempo-confianca">A conta chega em tempo e em confiança</h2>
+                <p>Comece pelo tempo. Se a pipeline roda 20 vezes por dia, 50 minutos a mais por execução somam <strong>mais de 16 horas diárias de processamento</strong>. E há o custo humano: quem espera 1 hora por um resultado já está em outra tarefa quando a falha aparece.</p>
+
+                <p>Mas o que mais me preocupa é a confiança. Suponha que cada teste tenha só 0,1% de chance de falhar sem motivo real, a famosa <em>flakiness</em>. Parece desprezível, até a suíte crescer:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="text-align: left;">Testes na suíte</th>
+                            <th style="text-align: left;">Chance de a pipeline falhar sem nenhum bug</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>100</td>
+                            <td>10%</td>
+                        </tr>
+                        <tr>
+                            <td>200</td>
+                            <td>18%</td>
+                        </tr>
+                        <tr>
+                            <td>600</td>
+                            <td>45%</td>
+                        </tr>
+                        <tr>
+                            <td>1.200</td>
+                            <td>70%</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p><em>Cálculo: 1 − 0,999ⁿ, considerando falhas independentes e sem nova tentativa automática.</em></p>
+
+                <p>E o problema não é só de quem está começando: em 2016, John Micco, do Google, <a href="https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html" target="_blank" rel="noopener noreferrer">relatou</a> que quase 16% dos testes da empresa tinham algum grau de instabilidade.</p>
+
+                <p>Com 1.200 testes, 7 em cada 10 execuções ficariam vermelhas à toa. O time faz o que qualquer time faria: clica em “executar de novo” sem olhar. Nesse dia, a suíte deixou de proteger o produto, mesmo tendo seis vezes mais testes.</p>
+
+                <p>A nova tentativa automática (<em>retry</em>), comum no Cypress, reduz esse vermelho. Mas cobra seu preço: esconde a instabilidade em vez de resolvê-la e consome ainda mais tempo de pipeline.</p>
+
+                <h2 id="onde-o-agente-erra">Onde o agente erra quando ninguém orienta</h2>
+                <p>O agente faz o que pedimos. Se o pedido é “automatize esta história”, ele automatiza, e alguns problemas podem vir no pacote:</p>
+
+                <ul>
+                    <li><strong>Nível errado:</strong> um teste de interface para uma regra que caberia em um teste de API ou unitário.</li>
+                    <li><strong>Cobertura repetida:</strong> mais um login, mais um cadastro, porque ele não consultou o que já existia.</li>
+                    <li><strong>Falha maquiada:</strong> para o teste passar, ele aumenta o timeout ou afrouxa a validação.</li>
+                    <li><strong>Bug eternizado:</strong> ele observa o sistema e assume que o comportamento atual é o correto.</li>
+                </ul>
+
+                <p>Esse último é o mais perigoso. Imagine que a regra de negócio seja frete grátis acima de R$ 200, mas a API esteja cobrando:</p>
+
+                <pre><code>// O agente observou a resposta atual e a transformou em &quot;esperado&quot;
+it('calcula o frete do pedido', () =&gt; {
+  cy.request('POST', '/frete', { valorPedido: 250 })
+    .its('body.valorFrete')
+    .should('eq', 19.9) // passa, mas protege o bug
+})
+
+// O teste que nasce da regra de negócio
+it('aplica frete grátis acima de R$ 200', () =&gt; {
+  cy.request('POST', '/frete', { valorPedido: 250 })
+    .its('body.valorFrete')
+    .should('eq', 0) // falha, e revela o bug
+})</code></pre>
+
+                <p>O primeiro teste fica verde e engorda a cobertura. O segundo faz o trabalho de um teste.</p>
+
+                <h2 id="paralelizar">“Mas é só paralelizar”</h2>
+                <p>Paralelizar ajuda, e eu recomendo. Só que reduz a espera, enquanto o consumo de máquina, a instabilidade e a redundância continuam lá. É comprar um armário maior para não ter que arrumar a bagunça.</p>
+
+                <p>Outra resposta comum é que o próprio agente cuida da manutenção. Em parte, sim. Mas, quando um teste falha, alguém precisa decidir se <strong>o teste envelheceu ou o sistema regrediu</strong>. Essa decisão depende da regra de negócio, e um agente sem acesso a ela vai escolher o caminho que deixa tudo verde.</p>
+
+                <h2 id="como-usar-agentes">Como usar agentes sem perder a pipeline</h2>
+                <p>A saída é devolver ao fluxo a pergunta que o custo nos obrigava a fazer. Eu começaria por quatro práticas.</p>
+
+                <h3>1. Faça o agente justificar o teste</h3>
+                <p>Antes de escrever código, ele precisa dizer por que aquele teste merece existir. Isso cabe no arquivo de instruções do projeto:</p>
+
+                <pre><code>## Antes de criar um teste
+
+1. Informe o risco de negócio que o teste cobre.
+2. Procure na suíte atual um teste que já cubra esse risco.
+3. Escolha o nível mais baixo possível: unitário, API e, por último, interface.
+4. Tire o resultado esperado do requisito. Sem requisito, sinalize e peça validação.
+5. Se o teste não se justificar, responda &quot;não automatizar&quot; e explique.
+
+## Quando um teste falhar
+
+- Não aumente timeout nem remova validação para fazê-lo passar.
+- Aponte se a causa provável é o teste, o ambiente ou o sistema.</code></pre>
+
+                <p>O item 5 é o meu preferido. <strong>“Não automatizar” precisa ser uma resposta válida.</strong></p>
+
+                <h3>2. Defina um orçamento de tempo</h3>
+                <p>Escolha um teto para o merge request, como 10 minutos, e trate-o como requisito. Estourou? Algo precisa ser otimizado, movido ou removido antes de entrar mais um teste.</p>
+
+                <h3>3. Separe o que roda agora do que pode esperar</h3>
+                <p>Nem todo teste precisa rodar a cada merge request. No GitLab CI, a separação pode ficar assim:</p>
+
+                <pre><code>testes-merge-request:
+  stage: test
+  timeout: 10 minutes # o orçamento vira regra
+  script:
+    - npx cypress run --spec &quot;cypress/e2e/smoke/**/*.cy.js&quot;
+  rules:
+    - if: $CI_PIPELINE_SOURCE == &quot;merge_request_event&quot;
+
+regressao-noturna:
+  stage: test
+  script:
+    - npx cypress run
+  rules:
+    - if: $CI_PIPELINE_SOURCE == &quot;schedule&quot;</code></pre>
+                <h3>4. Use o agente também para podar</h3>
+                <p>Se ele é rápido para criar, também é rápido para analisar. Peça uma lista periódica dos testes mais lentos, instáveis e redundantes, e decida com o time o que sai. Falei mais sobre essa limpeza em <a href="/publicacoes/higiene-suite-testes">Higiene da suíte de testes</a>.</p>
+
+                <p>Para saber se está funcionando, troque a contagem de testes por três perguntas:</p>
+
+                <ul>
+                    <li>Quantos defeitos reais a suíte encontrou?</li>
+                    <li>Quantas falhas foram alarme falso?</li>
+                    <li>Quanto tempo o time espera pelo resultado?</li>
+                </ul>
+
+                <h2 id="nosso-papel">O nosso papel mudou de lugar</h2>
+                <p>Eu não quero voltar a escrever tudo na mão. Agentes tiram do nosso caminho muito trabalho repetitivo, e isso é ótimo. Só que, quando qualquer pessoa consegue gerar cinquenta testes em uma tarde, escrever teste deixa de ser o diferencial.</p>
+
+                <p>O valor do QA está em conhecer o negócio, enxergar o risco e <strong>decidir quais testes merecem existir</strong>.</p>
+
+                <p>Então, antes de aprovar o próximo merge request do seu agente, faça a pergunta que ele não fez: se esse teste falhar amanhã, alguém vai se importar?</p>
+
+                <p>Se a resposta for não, você acabou de economizar alguns segundos em todas as próximas execuções.</p>
+
+                <h2 id="leitura-recomendada">Leitura Recomendada</h2>
+                <ul>
+                    <li><strong>Eradicating Non-Determinism in Tests</strong> — Martin Fowler<br><a href="https://www.martinfowler.com/articles/nonDeterminism.html" target="_blank" rel="noopener noreferrer">🔗 Ler artigo</a></li>
+                    <li><strong>Flaky Tests at Google and How We Mitigate Them</strong> — John Micco, Google Testing Blog<br><a href="https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html" target="_blank" rel="noopener noreferrer">🔗 Ler artigo</a></li>
+                    <li><strong>Automação de testes: A beleza do “Menos, porém melhor”</strong> — Dienes Stein<br><a href="/publicacoes/automacao-menos-melhor">🔗 Ler artigo</a></li>
+                </ul>
+            </div>
+
+            <div class="linkedin-cta">
+                <h3>💼 Leve essa discussão adiante!</h3>
+                <p>Se este artigo sobre agentes de IA e pipelines fez sentido para você, que tal compartilhar a reflexão?</p>
+                <p><strong>"O agente barateou criar testes. Mantê-los na pipeline continua custando. O papel do QA agora é decidir quais testes merecem existir."</strong></p>
+                <div class="demo-links">
+                    <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://dienes.com.br/publicacoes/agentes-automacao-pipeline&title=Seu agente automatiza tudo. Sua pipeline paga a conta." target="_blank" rel="noopener noreferrer">
+                        🔗 Compartilhar no LinkedIn
+                    </a>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="/publicacoes" class="btn btn-secondary">← Voltar para publicações</a>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Dienes Stein — Feito com ❤️ e o poder da Qualidade de Software.</p>
+        </div>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+</html>
