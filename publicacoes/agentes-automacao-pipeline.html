@@ -41,7 +41,7 @@
         <article class="card">
             <header class="article-header">
                 <h1>Seu agente automatiza tudo. Sua pipeline paga a conta.</h1>
-                <p class="article-meta">📅 23 de Dezembro de 2026 | ⏱️ 9 min de leitura | 🏷️ Automação, Agentes de IA, Pipeline, CI/CD, Testes Instáveis</p>
+                <p class="article-meta">📅 24 de Dezembro de 2026 | ⏱️ 9 min de leitura | 🏷️ Automação, Agentes de IA, Pipeline, CI/CD, Testes Instáveis</p>
             </header>
 
             <div class="article-content">
@@ -107,9 +107,11 @@
 
                 <p><em>Cálculo: 1 − 0,999ⁿ, considerando falhas independentes e sem nova tentativa automática.</em></p>
 
-                <p>E o problema não é só de quem está começando: relatos do Google citados em <a href="https://arxiv.org/pdf/2112.04919.pdf" target="_blank" rel="noopener noreferrer">um estudo sobre testes instáveis</a> apontam algum grau de instabilidade em 16% dos testes da empresa.</p>
+                <p>E o problema não é só de quem está começando: em 2016, John Micco, do Google, <a href="https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html" target="_blank" rel="noopener noreferrer">relatou</a> que quase 16% dos testes da empresa tinham algum grau de instabilidade.</p>
 
                 <p>Com 1.200 testes, 7 em cada 10 execuções ficariam vermelhas à toa. O time faz o que qualquer time faria: clica em “executar de novo” sem olhar. Nesse dia, a suíte deixou de proteger o produto, mesmo tendo seis vezes mais testes.</p>
+
+                <p>A nova tentativa automática (<em>retry</em>), comum no Cypress, reduz esse vermelho. Mas cobra seu preço: esconde a instabilidade em vez de resolvê-la e consome ainda mais tempo de pipeline.</p>
 
                 <h2 id="onde-o-agente-erra">Onde o agente erra quando ninguém orienta</h2>
                 <p>O agente faz o que pedimos. Se o pedido é “automatize esta história”, ele automatiza, e alguns problemas podem vir no pacote:</p>
@@ -155,7 +157,7 @@ it('aplica frete grátis acima de R$ 200', () =&gt; {
 1. Informe o risco de negócio que o teste cobre.
 2. Procure na suíte atual um teste que já cubra esse risco.
 3. Escolha o nível mais baixo possível: unitário, API e, por último, interface.
-4. Tire o resultado esperado do requisito, nunca do comportamento atual.
+4. Tire o resultado esperado do requisito. Sem requisito, sinalize e peça validação.
 5. Se o teste não se justificar, responda &quot;não automatizar&quot; e explique.
 
 ## Quando um teste falhar
